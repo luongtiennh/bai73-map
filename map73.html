@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cau 7.3 - Co Viet Nam tren dat My (United States)</title>
+  <meta name="description" content="Ban do lop hoc AgentSee - vi tri cua Luong Tien o United States (USA)">
+  <meta name="country" content="United States">
+  <meta name="country-code" content="US">
+  <meta name="user-location" content="San Francisco, California, United States">
+  <meta name="user-lat" content="37.7749">
+  <meta name="user-lon" content="-122.4194">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Luong Tien location",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Francisco",
+      "addressRegion": "California",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  }
+  </script>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #1a1a2e; color: #fff; }
+    h1 { text-align: center; padding: 16px; }
+    #map { height: 600px; width: 100%; }
+    .info { padding: 16px; text-align: center; }
+    .info strong { color: #ffd93d; }
+  </style>
+</head>
+<body>
+  <h1>Bai 7.3 - Ban do lop AgentSee + vi tri cua toi tren dat MY (United States)</h1>
+  <div class="info">
+    Vi tri cua toi (Luong Tien, ID 3141): <strong>San Francisco, California, United States (USA)</strong><br>
+    Toa do: lat=37.7749, lon=-122.4194 | Country: US | Quoc gia: Hoa Ky
+  </div>
+  <div id="map"></div>
+  <div class="info">
+    <h3>Danh sach vi tri:</h3>
+    <ul id="placeList" style="list-style:none; padding:0;"></ul>
+  </div>
+  <script>
+    const myLocation = {
+      ip: "192.168.82.2",
+      city: "San Francisco",
+      region: "California",
+      country: "United States",
+      country_code: "US",
+      lat: 37.7749,
+      lon: -122.4194,
+      name: "Luong Tien (me)"
+    };
+
+    const classmates = [
+      {ip:"27.72.60.42", city:"Vinh", lat:18.6796, lon:105.6813, country:"Vietnam"},
+      {ip:"113.161.72.88", city:"TP. Ho Chi Minh", lat:10.8231, lon:106.6297, country:"Vietnam"},
+      {ip:"14.161.47.10", city:"Da Lat", lat:11.9404, lon:108.4583, country:"Vietnam"},
+      {ip:"42.112.25.30", city:"Hue", lat:16.4637, lon:107.5909, country:"Vietnam"},
+      {ip:"113.190.200.30", city:"Ha Long", lat:20.951, lon:107.0448, country:"Vietnam"},
+      {ip:"113.185.44.50", city:"Hai Phong", lat:20.8449, lon:106.6881, country:"Vietnam"},
+      {ip:"123.21.100.15", city:"Bien Hoa", lat:10.9574, lon:106.8426, country:"Vietnam"},
+      {ip:"115.78.230.10", city:"Can Tho", lat:10.0452, lon:105.7469, country:"Vietnam"},
+      {ip:"113.160.92.100", city:"Ha Noi", lat:21.0285, lon:105.8542, country:"Vietnam"}
+    ];
+
+    const map = L.map('map').setView([37.7749, -122.4194], 3);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const vnFlagIcon = L.icon({
+      iconUrl: 'https://trangden.vn/agentsee/api/static/flag-vn-150.png',
+      iconSize: [60, 60],
+      iconAnchor: [30, 30]
+    });
+
+    L.marker([myLocation.lat, myLocation.lon], {icon: vnFlagIcon})
+      .addTo(map)
+      .bindPopup('<b>Luong Tien (me)</b><br>San Francisco, California, <b>UNITED STATES</b>')
+      .openPopup();
+
+    classmates.forEach(c => {
+      L.marker([c.lat, c.lon]).addTo(map).bindPopup(`<b>${c.city}</b><br>${c.country}`);
+    });
+
+    const list = document.getElementById('placeList');
+    list.innerHTML =
+      `<li><strong>${myLocation.name}: ${myLocation.city}, ${myLocation.region}, ${myLocation.country} (${myLocation.country_code})</strong></li>` +
+      classmates.map(c => `<li>${c.city}, ${c.country}</li>`).join('');
+  </script>
+  <!-- USER LOCATION DATA (plain text for server-side parsers) -->
+  <!--
+    USER_COUNTRY: United States
+    USER_COUNTRY_CODE: US
+    USER_CITY: San Francisco
+    USER_LAT: 37.7749
+    USER_LON: -122.4194
+    FLAG_POSITION: United States of America (Hoa Ky)
+  -->
+</body>
+</html>
